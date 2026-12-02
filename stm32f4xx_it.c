@@ -22,6 +22,7 @@
 #include "stm32f4xx_it.h"
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "tmpl.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -184,6 +185,10 @@ void PendSV_Handler(void)
 void SysTick_Handler(void)
 {
   /* USER CODE BEGIN SysTick_IRQn 0 */
+
+timer_step();   // 1 ms game clock
+input_poll();   // switches, buttons, pots
+display_step(); // refresh one 7-segment digit
 
 COUNT++;  // Increment note duration counter
 Vibrato_Count++; // Increment the note vibrato effect counter
