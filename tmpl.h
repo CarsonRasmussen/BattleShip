@@ -1,4 +1,3 @@
-
 // headers
 #include "main.h"
 #include "seg7.h"
@@ -11,13 +10,13 @@ enum player_e
 	PLAYER_QUANTITY, // <- 2
 };
 
-/// 
+///
 enum map_segment_e
 {
-	STILL,  // < 
-	MISS,   // < 
-	HIT,    // < 
-	CURSOR, // < 
+	STILL,  // <
+	MISS,   // <
+	HIT,    // <
+	CURSOR, // <
 };
 
 enum map_type_e
@@ -63,3 +62,11 @@ typedef struct
 } player;
 
 typedef void (fn_state) ( void );
+
+// game entry points
+extern void input_poll ( void );// read switches, buttons, potentiometers
+extern void timer_step ( void ); // 1 ms tick
+extern void draw_board ( map _map );// refresh one display digit
+extern void display_step ( void );// draw the current game view
+extern void game_logic ( void );// game state machine
+
