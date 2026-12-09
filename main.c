@@ -20,6 +20,7 @@
 #include "main.h"
 #include "usb_host.h"
 #include "seg7.h"
+ #include "tmpl.h"
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 /* USER CODE END Includes */
@@ -115,7 +116,7 @@ int main(void)
  GPIOD->MODER = 0x55555555;   // set all Port D pins to outputs
  GPIOA->MODER |= 0x000000FF;  // Port A mode register - make A0 to A3 analog pins
  GPIOE->MODER |= 0x55555555;  // Port E mode register - make E0 to E15 outputs
- GPIOC->MODER |= 0x0;         // Port C mode register - all inputs
+ GPIOC->MODER = 0x0;         // Port C mode register - all inputs
  GPIOE->ODR = 0xFFFF;         // Set all Port E pins high
  /*** Configure ADC1 ***/
  RCC->APB2ENR |= 1<<8;        // Turn on ADC1 clock by forcing bit 8 to 1 while keeping other bits unchanged
@@ -138,33 +139,7 @@ int main(void)
  /* USER CODE BEGIN WHILE */
  while (1)
  {
-   int i,j;
-   Message_Pointer = &Message[0];
-   Save_Pointer = &Message[0];
-   Message_Length = sizeof(Message)/sizeof(Message[0]);
-   Delay_msec = 200;
-   Animate_On = 1;
-   //********* Reset CRC value ********************
-   CRC->CR = 1;  // RESET bit: sets CRC data register to 0xFFFFFFFF
-   //********* Calculate CRC **********************
-   for (i = 0; i < Message_Length; i++)
-   {
-     CRC->DR = (unsigned char)Message[i]; // inject one byte 
-   }
-   //********* Read CRC value into CRC_Rx ********
-   CRC_Rx = CRC->DR;
-   GPIOD->ODR = CRC_Rx ^ CRC_Tx;// XOR the sent and received CRC values and display on LEDs
-   HAL_Delay(5000); // allow message to scroll
-   Animate_On = 0;// Stop message scrolling
-   Seven_Segment(CRC_Tx);// displays crc message
-   HAL_Delay(1000);// 1 Second Delay
-   for (i=0 ; i<8 ; i++) // Clears display
-   {
-     Seven_Segment_Digit(i,SPACE,0);
-   }
-   HAL_Delay(500);                // Delay 1/2 second
-   Seven_Segment(CRC_Rx);         // Display CRC calculated from received message
-   HAL_Delay(1000);               // Delay for 1 second
+   game_logic();
    /* USER CODE END WHILE */
    /* USER CODE BEGIN 3 */
  }
