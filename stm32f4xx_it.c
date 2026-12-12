@@ -219,6 +219,7 @@ if (Animate_On > 0)
 		Seven_Segment_Digit(2,*(Message_Pointer+5),0);
 		Seven_Segment_Digit(1,*(Message_Pointer+6),0);
 		Seven_Segment_Digit(0,*(Message_Pointer+7),0);
+		// Slide the eight-character display window by one character.
 		Message_Pointer++;
 		if ((Message_Pointer - Save_Pointer) >= (Message_Length-8)) Message_Pointer = Save_Pointer;
 

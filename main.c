@@ -20,7 +20,7 @@
 #include "main.h"
 #include "usb_host.h"
 #include "seg7.h"
- #include "tmpl.h"
+#include "tmpl.h"
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 /* USER CODE END Includes */
@@ -139,6 +139,7 @@ int main(void)
  /* USER CODE BEGIN WHILE */
  while (1)
  {
+   // Run the game state machine in the main loop.
    game_logic();
    /* USER CODE END WHILE */
    /* USER CODE BEGIN 3 */

@@ -419,14 +419,14 @@ static unsigned char board_segments ( const map *p_map, unsigned int i, bool dim
 
 	unsigned char seg = 0; // the segments to light
 
-	if ( seg_lit( p_map->horizontal[0][i], dim, blink ) ) seg |= SEG7_TOP; // horizontal segments
-	if ( seg_lit( p_map->horizontal[1][i], dim, blink ) ) seg |= SEG7_MIDDLE;
-	if ( seg_lit( p_map->horizontal[2][i], dim, blink ) ) seg |= SEG7_BOTTOM;
+	if ( seg_lit( p_map->horizontal[0][i], dim, blink ) ) seg |= SEG7_TOP; // Use the first row for the top bar.
+	if ( seg_lit( p_map->horizontal[1][i], dim, blink ) ) seg |= SEG7_MIDDLE; // The next row is the middle bar.
+	if ( seg_lit( p_map->horizontal[2][i], dim, blink ) ) seg |= SEG7_BOTTOM; // The last row is the bottom bar.
 
-	if ( seg_lit( p_map->vertical[0][2 * i],     dim, blink ) ) seg |= SEG7_TOP_LEFT; // vertical segments
-	if ( seg_lit( p_map->vertical[0][2 * i + 1], dim, blink ) ) seg |= SEG7_TOP_RIGHT;
-	if ( seg_lit( p_map->vertical[1][2 * i],     dim, blink ) ) seg |= SEG7_BOTTOM_LEFT;
-	if ( seg_lit( p_map->vertical[1][2 * i + 1], dim, blink ) ) seg |= SEG7_BOTTOM_RIGHT;
+	if ( seg_lit( p_map->vertical[0][2 * i],     dim, blink ) ) seg |= SEG7_TOP_LEFT; // Use the first column in the pair for the upper left.
+	if ( seg_lit( p_map->vertical[0][2 * i + 1], dim, blink ) ) seg |= SEG7_TOP_RIGHT; // The next column is the upper right.
+	if ( seg_lit( p_map->vertical[1][2 * i],     dim, blink ) ) seg |= SEG7_BOTTOM_LEFT; // Use the same left column on the lower row.
+	if ( seg_lit( p_map->vertical[1][2 * i + 1], dim, blink ) ) seg |= SEG7_BOTTOM_RIGHT; // Use the right column for the lower right.
 
 	return seg;
 }

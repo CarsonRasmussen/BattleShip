@@ -243,7 +243,7 @@ void Seven_Segment(unsigned int HexValue)
 Use a for loop to output HexValue to 7 segment display digits
 *******************************************************************************/
 	char digit;
-	// Send hex values to lower 4 digits
+	// Send one 4-bit hex digit to each of the eight positions.
 	for (digit=0 ; digit<8 ; digit++)
 	{
 	   Seven_Segment_Digit(digit,(HexValue >> (digit*4)) & 0xF,0);

@@ -51,7 +51,9 @@ enum seg7_segments_e
 // structure definitions
 typedef struct
 {
+	// Top, middle, and bottom segments for the eight digits.
 	unsigned char horizontal[3][8];
+	// Upper and lower rows, with one left/right pair per digit.
 	unsigned char vertical[2][16];
 } map;
 
@@ -66,7 +68,7 @@ typedef void (fn_state) ( void );
 // game entry points
 extern void input_poll ( void );// read switches, buttons, potentiometers
 extern void timer_step ( void ); // 1 ms tick
-extern void draw_board ( map _map );// refresh one display digit
+extern void draw_board ( map _map );// draw all eight digits from the segment states
 extern void display_step ( void );// draw the current game view
 extern void game_logic ( void );// game state machine
 
